@@ -1,7 +1,4 @@
-// 小説サイト用スクリプト
-// 選択画面リポジトリの公開URLに置き換えてください。
-const CHOICE_URL = "https://kita9monotetsu9.github.io/kitamono234/";
-
+// 小説サイト用：物語データと駅別ページの描画
 // 13駅分の小説データ
 const stories = [
   {
@@ -316,30 +313,6 @@ function renderStory(requestedId) {
     </div>
   `;
 }
-
-
-function enforceNovelChoice() {
-  if (!window.location.pathname.endsWith("/novel.html")) return;
-
-  const hasRequestedStation = new URLSearchParams(window.location.search).has("station");
-  const novelNavigationAllowed =
-    sessionStorage.getItem("monorailNovelNavigation") === "allowed";
-
-  sessionStorage.removeItem("monorailChoice");
-  sessionStorage.removeItem("monorailNovelNavigation");
-
-  if (!hasRequestedStation && !novelNavigationAllowed) {
-    window.location.replace(CHOICE_URL);
-  }
-
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted && !hasRequestedStation) {
-      window.location.replace(CHOICE_URL);
-    }
-  });
-}
-
-enforceNovelChoice();
 
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
 if (root && stories.some((story) => story.id === requestedStation)) {
