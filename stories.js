@@ -1,3 +1,7 @@
+// 小説サイト用スクリプト
+// 選択画面リポジトリの公開URLに置き換えてください。
+const CHOICE_URL = "https://選択画面のユーザー名.github.io/リポジトリ名/";
+
 // 13駅分の小説データ
 const stories = [
   {
@@ -313,40 +317,6 @@ function renderStory(requestedId) {
   `;
 }
 
-function setupChoicePage() {
-  const choicePage = document.querySelector(".choice-page");
-  if (!choicePage) return;
-
-  const clockHands = {
-    hour: document.querySelector(".clock-hand-hour"),
-    minute: document.querySelector(".clock-hand-minute"),
-    second: document.querySelector(".clock-hand-second"),
-  };
-
-  const updateClock = () => {
-    const now = new Date();
-    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-    const minutes = now.getMinutes() + seconds / 60;
-    const hours = (now.getHours() % 12) + minutes / 60;
-
-    clockHands.hour.style.transform = `translateX(-50%) rotate(${hours * 30}deg)`;
-    clockHands.minute.style.transform = `translateX(-50%) rotate(${minutes * 6}deg)`;
-    clockHands.second.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
-  };
-
-  updateClock();
-  window.setInterval(updateClock, 250);
-
-  document.querySelectorAll(".choice-link").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      if (!event.isTrusted) return;
-      if (button.dataset.destination === "./novel.html") {
-        sessionStorage.setItem("monorailNovelNavigation", "allowed");
-      }
-      window.location.assign(button.dataset.destination);
-    });
-  });
-}
 
 function enforceNovelChoice() {
   if (!window.location.pathname.endsWith("/novel.html")) return;
@@ -359,17 +329,16 @@ function enforceNovelChoice() {
   sessionStorage.removeItem("monorailNovelNavigation");
 
   if (!hasRequestedStation && !novelNavigationAllowed) {
-    window.location.replace("./choice.html");
+    window.location.replace(CHOICE_URL);
   }
 
   window.addEventListener("pageshow", (event) => {
     if (event.persisted && !hasRequestedStation) {
-      window.location.replace("./choice.html");
+      window.location.replace(CHOICE_URL);
     }
   });
 }
 
-setupChoicePage();
 enforceNovelChoice();
 
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
