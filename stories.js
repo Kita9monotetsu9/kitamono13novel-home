@@ -1,6 +1,6 @@
 // 小説サイト用スクリプト
 // 選択画面リポジトリの公開URLに置き換えてください。
-const CHOICE_URL = "https://選択画面のユーザー名.github.io/リポジトリ名/";
+const CHOICE_URL = "https://kita9monotetsu9.github.io/kitamono234/";
 
 // 13駅分の小説データ
 const stories = [
