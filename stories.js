@@ -394,3 +394,35 @@ const requestedStation = Number(new URLSearchParams(window.location.search).get(
 if (root && stories.some((story) => story.id === requestedStation)) {
   renderStory(requestedStation);
 }
+
+
+// ===== 訪問者数カウンター =====
+
+function loadVisitorCount() {
+  const target = document.getElementById("visitor-count");
+
+  if (!target) return;
+
+  if (
+    !window.goatcounter ||
+    typeof window.goatcounter.visit_count !== "function"
+  ) {
+    target.textContent = "読み込みエラー";
+    return;
+  }
+
+  target.textContent = "";
+
+  window.goatcounter.visit_count({
+    append: "#visitor-count",
+    path: "TOTAL",
+    no_branding: true
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadVisitorCount);
+} else {
+  loadVisitorCount();
+}
+
