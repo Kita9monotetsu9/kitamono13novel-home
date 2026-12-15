@@ -1,4 +1,3 @@
-// 小説サイト用：物語データと駅別ページの描画
 // 13駅分の小説データ
 const stories = [
   {
@@ -215,7 +214,12 @@ const escapeHtml = (value) =>
 function brand(showKicker = true) {
   const brandName = showKicker ? "ものがたりモノレール" : "北モノ13駅小説";
   return `
-    <a class="brand" href="./novel.html#top" aria-label="${brandName} トップへ">
+    <a
+      class="brand"
+      href="./novel.html#top"
+      data-novel-home-link
+      aria-label="${brandName} トップへ"
+    >
       <span>
         ${showKicker ? '<span class="brand-kicker">KITAKYUSHU MONORAIL</span>' : ""}
         <span class="brand-name">${brandName}</span>
@@ -300,7 +304,7 @@ function renderStory(requestedId) {
 
         <section class="next-story">
           <p>${nextStoryLabel}</p>
-          <a href="${nextStoryHref}">
+          <a href="${nextStoryHref}" ${isLastStory ? "data-novel-home-link" : ""}>
             ${nextStoryCard}
           </a>
         </section>
@@ -309,10 +313,82 @@ function renderStory(requestedId) {
       <footer class="story-footer">
         ${brand()}
         <small>© 2025 MONOGATARI MONORAIL</small>
+        <div class="footer-train-track" aria-hidden="true">
+          <img class="footer-train" src="./image/kitamono-4mono.png" alt="" />
+        </div>
       </footer>
     </div>
   `;
 }
+
+function setupChoicePage() {
+  const choicePage = document.querySelector(".choice-page");
+  if (!choicePage) return;
+
+  const clockHands = {
+    hour: document.querySelector(".clock-hand-hour"),
+    minute: document.querySelector(".clock-hand-minute"),
+    second: document.querySelector(".clock-hand-second"),
+  };
+
+  const updateClock = () => {
+    const now = new Date();
+    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+    const minutes = now.getMinutes() + seconds / 60;
+    const hours = (now.getHours() % 12) + minutes / 60;
+
+    clockHands.hour.style.transform = `translateX(-50%) rotate(${hours * 30}deg)`;
+    clockHands.minute.style.transform = `translateX(-50%) rotate(${minutes * 6}deg)`;
+    clockHands.second.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 250);
+
+  document.querySelectorAll(".choice-link").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      if (button.dataset.destination === "./novel.html") {
+        sessionStorage.setItem("monorailNovelNavigation", "allowed");
+      }
+      window.location.assign(button.dataset.destination);
+    });
+  });
+}
+
+function enforceNovelChoice() {
+  if (!window.location.pathname.endsWith("/novel.html")) return;
+
+  const hasRequestedStation = new URLSearchParams(window.location.search).has("station");
+  const novelNavigationAllowed =
+    sessionStorage.getItem("monorailNovelNavigation") === "allowed";
+
+  sessionStorage.removeItem("monorailChoice");
+  sessionStorage.removeItem("monorailNovelNavigation");
+
+  if (!hasRequestedStation && !novelNavigationAllowed) {
+    window.location.replace("./choice.html");
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !hasRequestedStation) {
+      window.location.replace("./choice.html");
+    }
+  });
+}
+
+function setupNovelHomeLinks() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-novel-home-link]");
+    if (!link) return;
+
+    sessionStorage.setItem("monorailNovelNavigation", "allowed");
+  });
+}
+
+setupChoicePage();
+enforceNovelChoice();
+setupNovelHomeLinks();
 
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
 if (root && stories.some((story) => story.id === requestedStation)) {
