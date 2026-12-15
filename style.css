@@ -1383,11 +1383,15 @@ footer > small {
 
 /* 来場者数カード */
 
+/* ===== 訪問者数カウンター ===== */
+
 .visitor-card {
-  max-width: 240px;
+  width: 240px;
+  max-width: calc(100% - 32px);
   margin: 20px auto;
   padding: 16px;
-  background: linear-gradient(135deg, #fcfbf8, #f0f7ff);
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #fff, #f0f7ff);
   border: 1px solid #dbeafe;
   border-radius: 14px;
   box-shadow: 0 5px 15px rgba(30, 64, 175, 0.07);
@@ -1423,7 +1427,7 @@ footer > small {
   font-size: 28px;
   font-weight: bold;
   color: #2563eb;
-  letter-spacing: 1px;
+  min-height: 34px;
 }
 
 .visitor-footer {
