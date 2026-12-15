@@ -1380,3 +1380,62 @@ footer > small {
   outline: 4px solid #fff;
   outline-offset: -8px;
 }
+
+/* 来場者数カード */
+.visitor-card {
+  max-width: 340px;
+  margin: 30px auto;
+  padding: 25px;
+  background: linear-gradient(135deg, #ffffff, #f0f7ff);
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.08);
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.visitor-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.visitor-icon {
+  font-size: 25px;
+}
+
+.visitor-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #64748b;
+}
+
+.visitor-title {
+  margin: 25px 0 5px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #64748b;
+}
+
+.visitor-number {
+  font-size: 38px;
+  font-weight: bold;
+  color: #2563eb;
+  letter-spacing: 1px;
+}
+
+.visitor-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #dbeafe;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.visitor-status {
+  color: #16a34a;
+  font-weight: bold;
+}
