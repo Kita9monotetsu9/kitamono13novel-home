@@ -198,25 +198,34 @@
     <script type="module" src="./stories.js"></script>
     <script data-goatcounter="https://kita9monotetsu9.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
 
-<!-- 累計アクセス数を取得 -->
+<!-- 読み込み完了を待ってから取得 -->
 <script>
-  (function() {
+(function() {
   const target = document.getElementById('visitor-count');
+  let attempts = 0;
 
-  if (window.goatcounter &&
-      typeof window.goatcounter.visit_count === 'function') {
+  const timer = setInterval(function() {
+    attempts++;
 
-    target.textContent = '';
+    if (
+      window.goatcounter &&
+      typeof window.goatcounter.visit_count === 'function'
+    ) {
+      clearInterval(timer);
 
-    window.goatcounter.visit_count({
-      append: '#visitor-count',
-      path: 'TOTAL',
-      no_branding: true
-    });
+      target.textContent = '';
 
-  } else {
-    target.textContent = '取得できません';
-  }
+      window.goatcounter.visit_count({
+        append: '#visitor-count',
+        path: 'TOTAL',
+        no_branding: true
+      });
+
+    } else if (attempts >= 100) {
+      clearInterval(timer);
+      target.textContent = '取得エラー';
+    }
+  }, 100);
 })();
 </script>
     <!-- figma:body-end -->
