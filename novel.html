@@ -180,7 +180,7 @@
 
   <p class="visitor-title">TOTAL VISITORS</p>
 
-  <div class="visitor-number" id="visitor-count">
+  <div id="visitor-count" class="visitor-number">
     読み込み中...
   </div>
 
@@ -198,37 +198,10 @@
       </div>
     </div>
     <script type="module" src="./stories.js"></script>
-    <script data-goatcounter="https://kita9monotetsu9.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
-
-<!-- 読み込み完了を待ってから取得 -->
-<script>
-(function() {
-  const target = document.getElementById('visitor-count');
-  let attempts = 0;
-
-  const timer = setInterval(function() {
-    attempts++;
-
-    if (
-      window.goatcounter &&
-      typeof window.goatcounter.visit_count === 'function'
-    ) {
-      clearInterval(timer);
-
-      target.textContent = '';
-
-      window.goatcounter.visit_count({
-        append: '#visitor-count',
-        path: 'TOTAL',
-        no_branding: true
-      });
-
-    } else if (attempts >= 100) {
-      clearInterval(timer);
-      target.textContent = '取得エラー';
-    }
-  }, 100);
-})();
+<script
+  data-goatcounter="https://kita9monotetsu9.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js">
 </script>
     <!-- figma:body-end -->
   </body>
