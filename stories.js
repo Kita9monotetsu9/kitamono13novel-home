@@ -31,7 +31,7 @@ const stories = [
     station: "旦過駅",
     title: "晴れのうち曇り",
     content: `モノレールのアナウンスが、次は旦過だと告げている。 私が降りる駅はまだ先だが、どうやら隣の男性も立ち上がる気配はない。旦過といえば、この街でも屈指の「食の台所」であり、地元の生活と活気が凝縮された場所だ。
-「旦過市場にも、たまに家族で行ったものですよ。あの大火災で焼き尽くされてしまって、かつての姿はもう見ることができませんが……それでも、私の中ではあの市場が賑わっていた頃が、一番幸せだったように思うんです」
+「旦過市場にも、たまに家族で行ったものですよ。あの火災で焼き尽くされてしまって、かつての姿はもう見ることができませんが……それでも、私の中ではあの市場が賑わっていた頃が、一番幸せだったように思うんです」
 そこで彼はふっと視線を落とし、悲しげに付け加えた。
 「……まあ、その幸せを全部手放してしまったのは、私自身なんですけどね」
 晴れやかだった彼の表情が、徐々に曇っていく。車窓の外を流れる旦過の街並みを遮るように、彼は自嘲気味に呟いた。
@@ -202,6 +202,7 @@ const stories = [
 ];
 
 const root = document.querySelector("#root");
+const novelHomeHref = "./novel.html#top";
 
 const escapeHtml = (value) =>
   String(value)
@@ -216,7 +217,7 @@ function brand(showKicker = true) {
   return `
     <a
       class="brand"
-      href="./novel.html#top"
+      href="${novelHomeHref}"
       data-novel-home-link
       aria-label="${brandName} トップへ"
     >
@@ -247,7 +248,7 @@ function renderStory(requestedId) {
     ? "BONUS STORY"
     : `STATION STORY ${String(story.id).padStart(2, "0")}`;
   const nextStoryLabel = "NEXT STATION STORY";
-  const nextStoryHref = isLastStory ? "./novel.html" : `./novel.html?station=${nextStory.id}`;
+  const nextStoryHref = isLastStory ? novelHomeHref : `./novel.html?station=${nextStory.id}`;
   const nextStoryCard = isLastStory
     ? `
       <span class="next-station-main bonus-story-link">
@@ -270,10 +271,12 @@ function renderStory(requestedId) {
       <em>${escapeHtml(nextStory.title)}</em>
     `;
   const paragraphs = story.content
-    .split(/\n\s*\n/)
+    .split(/\r\n?|\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
     .map(
       (paragraph, index) =>
-        `<p class="${index === 0 ? "drop-cap" : ""}">${escapeHtml(paragraph)}</p>`,
+        `<p class="story-paragraph${index === 0 ? " drop-cap" : ""}">${escapeHtml(paragraph)}</p>`,
     )
     .join("");
 
@@ -307,6 +310,11 @@ function renderStory(requestedId) {
           <a href="${nextStoryHref}" ${isLastStory ? "data-novel-home-link" : ""}>
             ${nextStoryCard}
           </a>
+          ${story.bonus ? "" : `
+            <a class="novel-home-back" href="${novelHomeHref}" data-novel-home-link>
+              ← 駅一覧（ホーム）へ戻る
+            </a>
+          `}
         </section>
       </main>
 
@@ -394,35 +402,3 @@ const requestedStation = Number(new URLSearchParams(window.location.search).get(
 if (root && stories.some((story) => story.id === requestedStation)) {
   renderStory(requestedStation);
 }
-
-
-// ===== 訪問者数カウンター =====
-
-function loadVisitorCount() {
-  const target = document.getElementById("visitor-count");
-
-  if (!target) return;
-
-  if (
-    !window.goatcounter ||
-    typeof window.goatcounter.visit_count !== "function"
-  ) {
-    target.textContent = "読み込みエラー";
-    return;
-  }
-
-  target.textContent = "";
-
-  window.goatcounter.visit_count({
-    append: "#visitor-count",
-    path: "TOTAL",
-    no_branding: true
-  });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadVisitorCount);
-} else {
-  loadVisitorCount();
-}
-
