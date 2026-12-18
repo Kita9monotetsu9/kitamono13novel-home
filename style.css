@@ -1444,3 +1444,9 @@ footer > small {
   color: #16a34a;
   font-weight: bold;
 }
+
+.visitor-counter iframe {
+  width: 200px;
+  height: 80px;
+  border: 0;
+}
