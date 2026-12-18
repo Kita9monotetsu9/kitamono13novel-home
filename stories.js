@@ -321,13 +321,7 @@ function renderStory(requestedId) {
       <footer class="story-footer">
   ${brand()}
 
-  <div class="visitor-counter">
-    <iframe
-      src="https://kita9monotetsu9.goatcounter.com/counter/TOTAL.html"
-      title="サイトの訪問者数"
-      loading="lazy">
-    </iframe>
-  </div>
+  <div class="visitor-counter"></div>
 
   <small>© 2025 MONOGATARI MONORAIL</small>
 
@@ -337,6 +331,13 @@ function renderStory(requestedId) {
 </footer>
     </div>
   `;
+}
+
+if (window.goatcounter?.visit_count) {
+  window.goatcounter.visit_count({
+    append: ".visitor-counter",
+    path: "TOTAL",
+  });
 }
 
 function setupChoicePage() {
