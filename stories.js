@@ -320,9 +320,16 @@ function renderStory(requestedId) {
 
       <footer class="story-footer">
         ${brand()}
+        <div class="visitor-counter">
+  <iframe
+    src="https://Kita9monotetsu9.goatcounter.com/counter/TOTAL.html"
+    title="サイトの訪問者数"
+    loading="lazy">
+  </iframe>
+</div>
         <small>© 2025 MONOGATARI MONORAIL</small>
         <div class="footer-train-track" aria-hidden="true">
-          <img class="footer-train" src="./image/kitamono-4mono.png" alt="" />
+          <img class="footer-train" src="image/kitamono-4mono.png" alt="" />
         </div>
       </footer>
     </div>
