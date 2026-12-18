@@ -1383,66 +1383,10 @@ footer > small {
 
 /* 来場者数カード */
 
-/* ===== 訪問者数カウンター ===== */
-
-.visitor-card {
-  width: 240px;
-  max-width: calc(100% - 32px);
-  margin: 20px auto;
-  padding: 16px;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #fff, #f0f7ff);
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  box-shadow: 0 5px 15px rgba(30, 64, 175, 0.07);
-  font-family: Arial, sans-serif;
-  color: #1e293b;
-}
-
-.visitor-header {
+.visitor-counter {
   display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.visitor-icon {
-  font-size: 19px;
-}
-
-.visitor-label {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #64748b;
-}
-
-.visitor-title {
-  margin: 16px 0 4px;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #64748b;
-}
-
-.visitor-number {
-  font-size: 28px;
-  font-weight: bold;
-  color: #2563eb;
-  min-height: 34px;
-}
-
-.visitor-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 13px;
-  padding-top: 10px;
-  border-top: 1px solid #dbeafe;
-  font-size: 9px;
-  color: #64748b;
-}
-
-.visitor-status {
-  color: #16a34a;
-  font-weight: bold;
+  justify-content: center;
+  margin: 16px 0;
 }
 
 .visitor-counter iframe {
