@@ -333,31 +333,6 @@ function renderStory(requestedId) {
   `;
 }
 
-// 訪問者数カウント
-if (window.goatcounter?.visit_count) {
-  window.goatcounter.visit_count({
-    append: ".visitor-counter",
-    path: "TOTAL",
-    attr: {
-      width: 160,
-      height: 64
-    },
-    style: `
-      div {
-        background-color: #FCFBF8;
-        border-color: #A49B8A;
-        color: #A49B8A;
-      }
-
-      #gcvc-for,
-      #gcvc-views,
-      #gcvc-by {
-        color: #A49B8A;
-      }
-    `
-  });
-}
-
 function setupChoicePage() {
   const choicePage = document.querySelector(".choice-page");
   if (!choicePage) return;
@@ -430,4 +405,21 @@ setupNovelHomeLinks();
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
 if (root && stories.some((story) => story.id === requestedStation)) {
   renderStory(requestedStation);
+}
+
+// 訪問者数カウント
+const visitorNumber = document.querySelector(".visitor-number");
+
+if (visitorNumber) {
+  fetch("https://kita9monotetsu9.goatcounter.com/counter/TOTAL.json")
+    .then((response) => {
+      if (!response.ok) throw new Error("取得失敗");
+      return response.json();
+    })
+    .then((data) => {
+      visitorNumber.textContent = data.count;
+    })
+    .catch(() => {
+      visitorNumber.textContent = "取得できません";
+    });
 }
