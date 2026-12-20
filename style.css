@@ -1400,9 +1400,11 @@ footer > small {
 }
 
 .visitor-counter::before {
-  content: "訪問者数";
-  display: block;
+  content: "訪問者数" !important;
+  display: block !important;
+  color: #A49B8A;
   font-size: 10px;
   font-weight: normal;
+  line-height: 1.5;
   margin-bottom: 2px;
 }
