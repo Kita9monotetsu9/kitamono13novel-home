@@ -408,7 +408,7 @@ if (root && stories.some((story) => story.id === requestedStation)) {
 }
 
 // 訪問者数カウント
-const visitorNumber = document.querySelector(".visitor-number");
+const visitorNumber = document.querySelector(".visitor-counter");
 
 if (visitorNumber) {
   fetch("https://kita9monotetsu9.goatcounter.com/counter/TOTAL.json")
@@ -420,6 +420,6 @@ if (visitorNumber) {
       visitorNumber.textContent = data.count;
     })
     .catch(() => {
-      visitorNumber.textContent = "取得できません";
+      visitorNumber.textContent = "—";
     });
 }
