@@ -333,10 +333,28 @@ function renderStory(requestedId) {
   `;
 }
 
+// 訪問者数カウント
 if (window.goatcounter?.visit_count) {
   window.goatcounter.visit_count({
     append: ".visitor-counter",
     path: "TOTAL",
+    attr: {
+      width: 160,
+      height: 64
+    },
+    style: `
+      div {
+        background-color: #FCFBF8;
+        border-color: #A49B8A;
+        color: #A49B8A;
+      }
+
+      #gcvc-for,
+      #gcvc-views,
+      #gcvc-by {
+        color: #A49B8A;
+      }
+    `
   });
 }
 
