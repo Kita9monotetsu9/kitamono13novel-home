@@ -368,26 +368,6 @@ function setupChoicePage() {
   });
 }
 
-function enforceNovelChoice() {
-  if (!window.location.pathname.endsWith("/novel.html")) return;
-
-  const hasRequestedStation = new URLSearchParams(window.location.search).has("station");
-  const novelNavigationAllowed =
-    sessionStorage.getItem("monorailNovelNavigation") === "allowed";
-
-  sessionStorage.removeItem("monorailChoice");
-  sessionStorage.removeItem("monorailNovelNavigation");
-
-  if (!hasRequestedStation && !novelNavigationAllowed) {
-    window.location.replace("./choice.html");
-  }
-
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted && !hasRequestedStation) {
-      window.location.replace("./choice.html");
-    }
-  });
-}
 
 function setupNovelHomeLinks() {
   document.addEventListener("click", (event) => {
@@ -399,7 +379,6 @@ function setupNovelHomeLinks() {
 }
 
 setupChoicePage();
-enforceNovelChoice();
 setupNovelHomeLinks();
 
 const requestedStation = Number(new URLSearchParams(window.location.search).get("station"));
