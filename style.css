@@ -630,6 +630,56 @@
   z-index: 1;
 }
 
+.about-led-marquee {
+  inset-inline: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 62%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.about-led-strip {
+  animation: about-led-pass 28s linear infinite;
+  display: flex;
+  gap: 64px;
+  padding-right: 64px;
+  width: max-content;
+}
+
+.about-led-strip img {
+  display: block;
+  flex: none;
+  height: auto;
+  width: 1108px;
+}
+
+.about-led-static {
+  display: none;
+}
+
+@keyframes about-led-pass {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-led-strip {
+    display: none;
+  }
+
+  .about-led-static {
+    background: var(--paper);
+    display: block;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 34em;
+    padding: 4px 12px;
+    text-align: center;
+  }
+}
+
 @keyframes about-city-pass {
   from {
     transform: translateX(-50%);
@@ -1445,6 +1495,7 @@ footer > small {
   outline: 4px solid #fff;
   outline-offset: -8px;
 }
+
 
 /* 来場者数カード */
 .visitor-counter {
