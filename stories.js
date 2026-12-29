@@ -325,7 +325,7 @@ function renderStory(requestedId) {
         
         <small>© 2025 MONOGATARI MONORAIL</small>
         <div class="footer-train-track" aria-hidden="true">
-          <img class="footer-train" src="./image/kitamono-4mono.png" alt="" />
+          <img class="footer-train" src="image/kitamono-4mono.png" alt="" />
         </div>
       </footer>
     </div>
